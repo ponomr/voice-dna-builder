@@ -250,9 +250,9 @@ def main():
     long_sents = sum(1 for x in sent_lengths if x >= 20)
 
     # Частотные слова (без стоп-слов)
-    words = [w.lower() for w in WORD_RE.findall(lower) if len(w) > 2]
-    content_words = [w for w in words if w not in STOPWORDS]
-    top_words = Counter(content_words).most_common(25)
+    top_words = Counter(
+        w for w in WORD_RE.findall(lower) if len(w) > 2 and w not in STOPWORDS
+    ).most_common(25)
 
     fillers = phrase_counts(lower, FILLER_CANDIDATES_RU + FILLER_CANDIDATES_EN)
     markers = count_markers(joined, TEXT_MARKERS)
