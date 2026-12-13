@@ -164,9 +164,9 @@ def sentence_openers(samples, min_count=2):
     total = 0
     for s in samples:
         for sent in SENT_SPLIT_RE.split(s):
-            tokens = WORD_RE.findall(sent)
-            if tokens:
-                openers[tokens[0].lower()] += 1
+            first = WORD_RE.search(sent)
+            if first:
+                openers[first.group().lower()] += 1
                 total += 1
     top = [(w, c) for w, c in openers.most_common(10) if c >= min_count]
     return top, total
