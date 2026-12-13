@@ -115,7 +115,7 @@ def split_samples(text):
         parts = text.split("\n\n")
     else:
         parts = text.splitlines()
-    return [p.strip() for p in parts if p.strip()]
+    return [p for p in map(str.strip, parts) if p]
 
 
 def count_markers(text, markers):
