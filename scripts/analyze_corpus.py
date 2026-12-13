@@ -109,12 +109,9 @@ def read_input(path):
 
 
 def split_samples(text):
-    if re.search(r"^[-=]{3,}\s*$", text, re.M):
-        parts = re.split(r"^[-=]{3,}\s*$", text, flags=re.M)
-    elif "\n\n" in text:
-        parts = text.split("\n\n")
-    else:
-        parts = text.splitlines()
+    parts = re.split(r"^[-=]{3,}\s*$", text, flags=re.M)
+    if len(parts) == 1:
+        parts = text.split("\n\n") if "\n\n" in text else text.splitlines()
     return [p for p in map(str.strip, parts) if p]
 
 
