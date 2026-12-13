@@ -237,9 +237,9 @@ def main():
     lower = joined.lower()
     total_samples = len(samples)
 
-    lengths = [len(s) for s in samples]
+    lengths = sorted(map(len, samples))
     avg_len = sum(lengths) / total_samples
-    median_len = sorted(lengths)[total_samples // 2]
+    median_len = lengths[total_samples // 2]
 
     # Ритм предложений
     sent_lengths = []
